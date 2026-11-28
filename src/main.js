@@ -80,7 +80,9 @@ controls.dampingFactor = 0.055;
 controls.rotateSpeed = 0.62;
 controls.zoomSpeed = 0.72;
 controls.enablePan = false;
-controls.minDistance = 8.5;
+// 滚轮朝鼠标所指的位置推进，而不是永远朝场景中心；聚焦小物件时更好用
+controls.zoomToCursor = true;
+controls.minDistance = 5.5;
 controls.maxDistance = 40;
 controls.minPolarAngle = 0.16;
 controls.maxPolarAngle = 1.44;
@@ -284,6 +286,8 @@ function currentSpherical() {
 }
 function startAutoSway() {
   if (STILL) return;
+  // 用户凑近看细节时不要再自动轻摆，避免把镜头带进模型里
+  if (camera.position.distanceTo(controls.target) < 12) return;
   const sph = currentSpherical();
   autoSway.baseTheta = sph.theta;
   autoSway.basePhi = sph.phi;
