@@ -532,7 +532,7 @@ export function buildProps(scene, tl, ctx) {
     };
     const rabbitEntry = ctx.addInteraction(rabbit, () => {
       if (!vendState.rabbitDropped || vendState.rabbitFalling) return;
-      ctx.say(rabbit, '我是Bunny u，你闭上眼睛我就出现啦！');
+      ctx.say(rabbit, '我是Bunny u，你闭上眼睛我就来到你身边啦！');
     });
     rabbitEntry.enabled = false;
     vendState.rabbitEntry = rabbitEntry;
