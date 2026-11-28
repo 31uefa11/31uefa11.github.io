@@ -13,7 +13,54 @@ const C = {
   cream: '#fff6e2',
   warm: '#ffd98c',
   ink: '#23303c',
+  lawson: '#0068b7',
+  lawsonDeep: '#004f8c',
+  lawsonLight: '#7fc0ee',
+  ice: '#f4fbff',
 };
+
+/** Lawson-style milk-can mark, drawn on a 2D canvas. */
+export function milkCan(ctx, cx, cy, s, fill = '#ffffff', line = '#5ba7dc') {
+  const w = s * 0.72;
+  const h = s * 0.78;
+  const top = cy - h * 0.52;
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = line;
+  ctx.fillStyle = fill;
+  ctx.lineWidth = Math.max(2, s * 0.05);
+  // body: wide base tapering into the neck
+  ctx.beginPath();
+  ctx.moveTo(cx - w * 0.4, top + h * 0.24);
+  ctx.lineTo(cx + w * 0.4, top + h * 0.24);
+  ctx.lineTo(cx + w * 0.5, top + h * 0.9);
+  ctx.quadraticCurveTo(cx + w * 0.5, top + h, cx + w * 0.38, top + h);
+  ctx.lineTo(cx - w * 0.38, top + h);
+  ctx.quadraticCurveTo(cx - w * 0.5, top + h, cx - w * 0.5, top + h * 0.9);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // neck + lid
+  ctx.beginPath();
+  ctx.rect(cx - w * 0.22, top + h * 0.1, w * 0.44, h * 0.15);
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.rect(cx - w * 0.3, top, w * 0.6, h * 0.12);
+  ctx.fill();
+  ctx.stroke();
+  // handle
+  ctx.beginPath();
+  ctx.arc(cx, top + h * 0.06, w * 0.34, Math.PI, 0);
+  ctx.stroke();
+  // body band
+  ctx.beginPath();
+  ctx.moveTo(cx - w * 0.47, top + h * 0.48);
+  ctx.lineTo(cx + w * 0.47, top + h * 0.48);
+  ctx.stroke();
+  ctx.restore();
+}
 
 function star(ctx, cx, cy, outer, inner = outer * 0.3, points = 4) {
   ctx.beginPath();
@@ -52,57 +99,45 @@ export function fasciaWideTexture() {
   if (_signWide) return _signWide;
   _signWide = canvasTexture(2048, 220, (ctx, w, h) => {
     const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#fffaf0');
-    bg.addColorStop(0.6, C.cream);
-    bg.addColorStop(1, '#f3e6cf');
+    bg.addColorStop(0, '#0d76c6');
+    bg.addColorStop(0.55, '#0068b7');
+    bg.addColorStop(1, '#004f8c');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
     const gloss = ctx.createLinearGradient(0, 0, w, h);
     gloss.addColorStop(0, 'rgba(255,255,255,0)');
-    gloss.addColorStop(0.4, 'rgba(255,255,255,0.45)');
+    gloss.addColorStop(0.4, 'rgba(255,255,255,0.4)');
     gloss.addColorStop(0.55, 'rgba(255,255,255,0)');
-    ctx.globalAlpha = 0.28;
+    ctx.globalAlpha = 0.22;
     ctx.fillStyle = gloss;
     ctx.fillRect(0, 0, w, h);
     ctx.globalAlpha = 1;
 
-    ctx.fillStyle = C.teal;
-    ctx.fillRect(0, 0, 232, h);
-    ctx.fillStyle = '#fff8e8';
-    star(ctx, 116, 88, 58, 18);
-    ctx.fill();
-    ctx.font = `800 34px ${JP_FONT}`;
-    ctx.textAlign = 'center';
-    ctx.fillText('HOSHI', 116, 172);
+    // milk-can mark
+    milkCan(ctx, 126, 112, 132, '#ffffff', '#2f8ac9');
 
+    // wordmark
     ctx.textAlign = 'left';
-    ctx.fillStyle = C.navy;
+    ctx.fillStyle = '#ffffff';
     ctx.font = `900 128px ${JP_FONT}`;
-    ctx.fillText('HOSHI', 286, 140);
-    const hw = ctx.measureText('HOSHI ').width;
-    ctx.fillStyle = C.teal;
-    ctx.fillText('MART', 286 + hw - 16, 140);
+    ctx.fillText('LAWSON', 286, 138);
 
-    ctx.fillStyle = C.tealDeep;
+    ctx.fillStyle = '#cfe8ff';
     ctx.font = `700 40px ${JP_FONT}`;
-    ctx.fillText('ほしマート', 292, 192);
+    ctx.fillText('ローソン', 292, 192);
 
-    ctx.fillStyle = 'rgba(22,56,74,0.55)';
+    ctx.fillStyle = 'rgba(240,250,255,0.8)';
     ctx.font = `500 26px ${JP_FONT}`;
-    ctx.fillText('いつもの街角に、あかりを。', 780, 190);
+    ctx.fillText('マチのほっとステーション', 900, 190);
 
+    // 24h badge
     ctx.save();
-    ctx.fillStyle = C.coral;
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.arc(1848, 104, 74, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255,246,226,0.9)';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(1848, 104, 61, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = C.cream;
+    ctx.fillStyle = C.lawson;
     ctx.textAlign = 'center';
     ctx.font = `900 50px ${JP_FONT}`;
     ctx.fillText('24H', 1848, 116);
@@ -110,9 +145,9 @@ export function fasciaWideTexture() {
     ctx.fillText('OPEN', 1848, 145);
     ctx.restore();
 
-    ctx.fillStyle = C.teal;
-    ctx.fillRect(0, h - 18, w, 10);
-    ctx.fillStyle = C.coral;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, h - 16, w, 8);
+    ctx.fillStyle = C.lawsonLight;
     ctx.fillRect(0, h - 8, w, 8);
     grain(ctx, w, h, 0.05, 13);
   });
@@ -123,9 +158,9 @@ export function fasciaTexture() {
   if (_sign) return _sign;
   _sign = canvasTexture(2048, 512, (ctx, w, h) => {
     const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#fffaf0');
-    bg.addColorStop(0.55, C.cream);
-    bg.addColorStop(1, '#f3e6cf');
+    bg.addColorStop(0, '#0d76c6');
+    bg.addColorStop(0.55, '#0068b7');
+    bg.addColorStop(1, '#004f8c');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
@@ -135,13 +170,13 @@ export function fasciaTexture() {
     gloss.addColorStop(0, 'rgba(255,255,255,0)');
     gloss.addColorStop(0.32, 'rgba(255,255,255,0.55)');
     gloss.addColorStop(0.46, 'rgba(255,255,255,0)');
-    ctx.globalAlpha = 0.25;
+    ctx.globalAlpha = 0.2;
     ctx.fillStyle = gloss;
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
 
     // left brand block
-    ctx.fillStyle = C.teal;
+    ctx.fillStyle = '#004a86';
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(342, 0);
@@ -150,46 +185,36 @@ export function fasciaTexture() {
     ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = C.cream;
-    star(ctx, 152, 188, 88, 26);
-    ctx.fill();
-    ctx.font = `800 64px ${JP_FONT}`;
+    milkCan(ctx, 152, 196, 150, '#ffffff', '#6fb4e6');
+    ctx.font = `800 48px ${JP_FONT}`;
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#fdf4df';
-    ctx.fillText('HOSHI', 152, 336);
-    ctx.font = `700 26px ${JP_FONT}`;
-    ctx.fillStyle = 'rgba(255,246,226,0.8)';
-    ctx.fillText('S T O R E', 152, 380);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('LAWSON', 152, 356);
+    ctx.font = `500 20px ${JP_FONT}`;
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.fillText('EST. 1975', 152, 396);
 
     // wordmark
     ctx.textAlign = 'left';
-    ctx.fillStyle = C.navy;
-    ctx.font = `900 172px ${JP_FONT}`;
-    ctx.fillText('HOSHI', 400, 244);
-    const hoshiW = ctx.measureText('HOSHI ').width;
-    ctx.fillStyle = C.teal;
-    ctx.fillText('MART', 400 + hoshiW - 18, 244);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 176px ${JP_FONT}`;
+    ctx.fillText('LAWSON', 400, 250);
 
-    ctx.fillStyle = C.tealDeep;
+    ctx.fillStyle = '#bfe4ff';
     ctx.font = `700 63px ${JP_FONT}`;
-    ctx.fillText('ほしマート', 408, 340);
+    ctx.fillText('ローソン', 408, 348);
 
-    ctx.fillStyle = 'rgba(22,56,74,0.62)';
+    ctx.fillStyle = 'rgba(240,250,255,0.74)';
     ctx.font = `500 30px ${JP_FONT}`;
-    ctx.fillText('いつもの街角に、あかりを。', 412, 402);
+    ctx.fillText('マチのほっとステーション', 412, 410);
 
     // 24h badge
     ctx.save();
-    ctx.fillStyle = C.coral;
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.arc(1782, 226, 108, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255,246,226,0.9)';
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(1782, 226, 90, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = C.cream;
+    ctx.fillStyle = C.lawson;
     ctx.textAlign = 'center';
     ctx.font = `900 74px ${JP_FONT}`;
     ctx.fillText('24H', 1782, 240);
@@ -198,11 +223,11 @@ export function fasciaTexture() {
     ctx.restore();
 
     // thin stripes
-    ctx.fillStyle = C.teal;
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, h - 40, w, 26);
-    ctx.fillStyle = C.coral;
+    ctx.fillStyle = C.lawsonLight;
     ctx.fillRect(0, h - 14, w, 14);
-    ctx.fillStyle = 'rgba(22,56,74,0.16)';
+    ctx.fillStyle = 'rgba(0,40,80,0.16)';
     ctx.fillRect(0, h - 46, w, 6);
 
     grain(ctx, w, h, 0.06, 11);
@@ -214,7 +239,7 @@ export function pylonTexture() {
   if (_pylon) return _pylon;
   _pylon = canvasTexture(512, 1536, (ctx, w, h) => {
     // dark illuminated cabinet
-    ctx.fillStyle = '#0a2c34';
+    ctx.fillStyle = '#062740';
     ctx.fillRect(0, 0, w, h);
     const edge = ctx.createLinearGradient(0, 0, w, 0);
     edge.addColorStop(0, 'rgba(255,255,255,0.10)');
@@ -222,74 +247,70 @@ export function pylonTexture() {
     edge.addColorStop(1, 'rgba(0,0,0,0.18)');
     ctx.fillStyle = edge;
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#c9ae7a';
+    ctx.strokeStyle = '#9fc9e8';
     ctx.lineWidth = 8;
     ctx.strokeRect(18, 18, w - 36, h - 36);
 
-    // top: dark teal with cream logo
+    // top: Lawson blue with white milk-can mark
     const g = ctx.createLinearGradient(0, 34, 0, 480);
-    g.addColorStop(0, '#11505a');
-    g.addColorStop(1, '#0a333c');
+    g.addColorStop(0, '#0b72c0');
+    g.addColorStop(1, '#004a86');
     ctx.fillStyle = g;
     ctx.fillRect(34, 34, w - 68, 430);
-    ctx.fillStyle = '#fff2d7';
-    star(ctx, 256, 200, 104, 30);
-    ctx.fill();
-    ctx.font = `800 74px ${JP_FONT}`;
+    milkCan(ctx, 256, 160, 138, '#ffffff', '#3d94cf');
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 64px ${JP_FONT}`;
     ctx.textAlign = 'center';
-    ctx.fillText('HOSHI', 256, 360);
-    ctx.fillStyle = '#e9d9b3';
-    ctx.font = `600 24px ${JP_FONT}`;
-    ctx.fillText('M A R T', 256, 410);
+    ctx.fillText('LAWSON', 256, 330);
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.font = `600 26px ${JP_FONT}`;
+    ctx.fillText('ローソン', 256, 382);
 
     // bright core panel
-    ctx.fillStyle = '#f7edd8';
+    ctx.fillStyle = '#f4fbff';
     ctx.fillRect(34, 482, w - 68, 356);
-    ctx.fillStyle = '#123d47';
+    ctx.fillStyle = '#004f8c';
     ctx.font = `800 96px ${JP_FONT}`;
-    ctx.fillText('ほしマート', 256, 630);
-    ctx.fillStyle = '#1d8077';
+    ctx.fillText('ローソン', 256, 630);
+    ctx.fillStyle = C.lawson;
     ctx.font = `800 44px ${JP_FONT}`;
-    ctx.fillText('H O S H I  M A R T', 256, 704);
-    ctx.fillStyle = 'rgba(18,61,71,0.55)';
+    ctx.fillText('L A W S O N', 256, 704);
+    ctx.fillStyle = 'rgba(0,61,110,0.55)';
     ctx.font = `500 26px ${JP_FONT}`;
     ctx.fillText('星町一丁目店', 256, 762);
-    ctx.fillStyle = '#1d8077';
+    ctx.fillStyle = C.lawson;
     ctx.fillRect(210, 790, 92, 5);
 
-    // coral band
-    ctx.fillStyle = '#f26f60';
+    // Lawson blue band
+    ctx.fillStyle = C.lawson;
     ctx.fillRect(34, 848, w - 68, 238);
-    ctx.fillStyle = '#fff4dc';
+    ctx.fillStyle = '#ffffff';
     ctx.font = `800 82px ${JP_FONT}`;
     ctx.fillText('24 HOURS', 256, 952);
     ctx.font = `600 28px ${JP_FONT}`;
     ctx.fillText('OPEN EVERYDAY ・ 年中無休', 256, 1012);
-    ctx.fillStyle = 'rgba(255,244,220,0.7)';
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
     ctx.font = `500 22px ${JP_FONT}`;
     ctx.fillText('HOSHIMACHI 1-CHOME', 256, 1052);
 
     // services
-    ctx.fillStyle = '#0a2c34';
+    ctx.fillStyle = '#062740';
     ctx.fillRect(34, 1096, w - 68, 398);
-    ctx.fillStyle = '#f7edd8';
+    ctx.fillStyle = '#f4fbff';
     ctx.font = `700 44px ${JP_FONT}`;
     ctx.fillText('ATM ・ コピー', 256, 1210);
     ctx.fillText('宅配便', 256, 1300);
     ctx.font = `500 24px ${JP_FONT}`;
-    ctx.fillStyle = 'rgba(247,237,216,0.62)';
+    ctx.fillStyle = 'rgba(244,251,255,0.62)';
     ctx.fillText('お弁当・おにぎり', 256, 1372);
     ctx.fillText('ホットスナック', 256, 1414);
-    ctx.fillStyle = '#f26f60';
-    star(ctx, 140, 1180, 20, 6);
-    ctx.fill();
-    star(ctx, 372, 1180, 20, 6);
-    ctx.fill();
+    milkCan(ctx, 140, 1180, 44, '#ffffff', '#3d94cf');
+    milkCan(ctx, 372, 1180, 44, '#ffffff', '#3d94cf');
 
-    // warm glow behind the wordmark
+    // cool glow behind the wordmark
     const halo = ctx.createRadialGradient(256, 610, 20, 256, 610, 290);
-    halo.addColorStop(0, 'rgba(255,238,199,0.45)');
-    halo.addColorStop(1, 'rgba(255,238,199,0)');
+    halo.addColorStop(0, 'rgba(220,240,255,0.45)');
+    halo.addColorStop(1, 'rgba(220,240,255,0)');
     ctx.fillStyle = halo;
     ctx.fillRect(34, 470, w - 68, 380);
 
@@ -436,12 +457,12 @@ export function vendingTexture(variant = 0) {
     ctx.fill();
 
     // bottom band
-    ctx.fillStyle = warm ? '#7a241c' : '#0f646c';
+    ctx.fillStyle = warm ? '#7a241c' : '#00549a';
     ctx.fillRect(0, 962, w, 62);
     ctx.fillStyle = '#fff3dc';
     ctx.font = `800 28px ${JP_FONT}`;
     ctx.textAlign = 'center';
-    ctx.fillText(warm ? 'HOSHI COFFEE' : 'HOSHI DRINK', 256, 1002);
+    ctx.fillText(warm ? 'LAWSON COFFEE' : 'LAWSON DRINK', 256, 1002);
 
     // light sheen
     const sheen = ctx.createLinearGradient(0, 0, w, 0);
@@ -604,9 +625,9 @@ export function posterTexture(kind = 'oden') {
       ctx.fillStyle = '#d84b3d';
       ctx.font = `900 66px ${JP_FONT}`;
       ctx.fillText('90円〜', 256, 690);
-      ctx.fillStyle = C.teal;
+      ctx.fillStyle = C.lawson;
       ctx.font = `700 22px ${JP_FONT}`;
-      ctx.fillText('HOSHI MART', 256, 728);
+      ctx.fillText('LAWSON', 256, 728);
     } else if (kind === 'coffee') {
       const g = ctx.createLinearGradient(0, 0, w, h);
       g.addColorStop(0, '#4a2a20');
@@ -629,7 +650,7 @@ export function posterTexture(kind = 'oden') {
       ctx.fill();
       ctx.fillStyle = '#f9f1e0';
       ctx.font = `900 34px ${JP_FONT}`;
-      ctx.fillText('HOSHI', 256, 468);
+      ctx.fillText('LAWSON', 256, 468);
       ctx.font = `500 22px ${JP_FONT}`;
       ctx.fillText('COFFEE', 256, 500);
       // steam
@@ -759,12 +780,12 @@ export function posterTexture(kind = 'oden') {
     }
 
     // bottom brand strip
-    ctx.fillStyle = 'rgba(20,56,74,0.9)';
+    ctx.fillStyle = 'rgba(0,60,110,0.9)';
     ctx.fillRect(0, h - 34, w, 34);
     ctx.fillStyle = '#fff6e2';
     ctx.font = `700 17px ${JP_FONT}`;
     ctx.textAlign = 'center';
-    ctx.fillText('HOSHI MART ・ 星町一丁目店', w / 2, h - 12);
+    ctx.fillText('LAWSON ・ 星町一丁目店', w / 2, h - 12);
 
     grain(ctx, w, h, 0.05, kind.length * 17);
     ctx.restore();
@@ -1097,7 +1118,7 @@ export function streetSignTexture() {
     ctx.fillStyle = 'rgba(230,238,248,0.85)';
     ctx.fillText('HOSHIMACHI 1-CHOME', w / 2, 148);
     ctx.font = `500 18px ${JP_FONT}`;
-    ctx.fillText('★  HOSHI MART 前', w / 2, 182);
+    ctx.fillText('★  LAWSON 前', w / 2, 182);
     grain(ctx, w, h, 0.04, 41);
   });
   return _street;
@@ -1119,7 +1140,7 @@ export function parkSignTexture() {
     ctx.fillText('24H', w / 2, 236);
     ctx.fillStyle = '#cf4c3f';
     ctx.font = `600 20px ${JP_FONT}`;
-    ctx.fillText('HOSHI MART', w / 2, 280);
+    ctx.fillText('LAWSON', w / 2, 280);
   });
   return _pSign;
 }
@@ -1137,7 +1158,7 @@ export function matTexture() {
     ctx.font = `700 54px ${JP_FONT}`;
     ctx.fillText('WELCOME', w / 2, 130);
     ctx.font = `700 42px ${JP_FONT}`;
-    ctx.fillText('ほしマート', w / 2, 186);
+    ctx.fillText('ローソン', w / 2, 186);
     // texture strokes
     for (let i = 0; i < 400; i++) {
       ctx.fillStyle = 'rgba(255,255,255,0.035)';
@@ -1229,7 +1250,7 @@ export function plaqueTexture() {
     ctx.fillStyle = '#2e2417';
     ctx.textAlign = 'center';
     ctx.font = `700 40px ${JP_FONT}`;
-    ctx.fillText('HOSHI MART ・ 星町一丁目', w / 2, 66);
+    ctx.fillText('LAWSON ・ 星町一丁目', w / 2, 66);
     ctx.font = `500 20px ${JP_FONT}`;
     ctx.fillText('RAINY CORNER  —  COLLECTOR’S MODEL', w / 2, 98);
     // screws

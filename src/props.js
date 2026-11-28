@@ -44,12 +44,12 @@ function vendingSideTexture(variant) {
   return canvasTexture(512, 900, (ctx, w, h) => {
     ctx.fillStyle = warm ? '#f0e6d8' : '#eef5f6';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = warm ? '#7e241c' : '#0f5c64';
+    ctx.fillStyle = warm ? '#7e241c' : '#00549a';
     ctx.fillRect(0, 0, w, 260);
     ctx.fillStyle = '#fff4de';
     ctx.textAlign = 'center';
     ctx.font = `800 92px ${JP_FONT}`;
-    ctx.fillText('HOSHI', w / 2, 138);
+    ctx.fillText('LAWSON', w / 2, 138);
     ctx.font = `600 36px ${JP_FONT}`;
     ctx.fillStyle = 'rgba(255,244,222,0.85)';
     ctx.fillText(warm ? 'COFFEE' : 'DRINK', w / 2, 196);
@@ -57,14 +57,14 @@ function vendingSideTexture(variant) {
     ctx.beginPath();
     ctx.arc(w / 2, 360, 76, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = warm ? '#7e241c' : '#0f5c64';
+    ctx.fillStyle = warm ? '#7e241c' : '#00549a';
     ctx.font = `700 58px ${JP_FONT}`;
     ctx.fillText('24', w / 2, 380);
     ctx.font = `600 24px ${JP_FONT}`;
     ctx.fillText('HOURS', w / 2, 416);
     ctx.fillStyle = 'rgba(20,50,58,0.16)';
     for (let i = 0; i < 6; i++) ctx.fillRect(30, 500 + i * 54, w - 60, 14);
-    ctx.fillStyle = warm ? '#7e241c' : '#0f5c64';
+    ctx.fillStyle = warm ? '#7e241c' : '#00549a';
     ctx.font = `700 30px ${JP_FONT}`;
     ctx.fillText(warm ? 'HOT & COLD' : 'COLD BEVERAGE', w / 2, 850);
     grainLocal(ctx, w, h, variant + 61);
@@ -599,13 +599,13 @@ export function buildProps(scene, tl, ctx) {
     map: canvasTexture(512, 160, (c, w, h) => {
       c.fillStyle = '#f7eedb';
       c.fillRect(0, 0, w, h);
-      c.fillStyle = '#1c7e77';
+      c.fillStyle = '#0068b7';
       c.fillRect(0, 0, 16, h);
-      c.fillStyle = '#173a4a';
+      c.fillStyle = '#004f8c';
       c.textAlign = 'center';
       c.font = `900 66px ${JP_FONT}`;
-      c.fillText('HOSHI MART', w / 2 + 8, 88);
-      c.fillStyle = '#1c7e77';
+      c.fillText('LAWSON', w / 2 + 8, 88);
+      c.fillStyle = '#0068b7';
       c.font = `600 26px ${JP_FONT}`;
       c.fillText('DRINK ・ ICE ・ COFFEE', w / 2 + 8, 130);
     }),

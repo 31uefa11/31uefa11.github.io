@@ -25,6 +25,7 @@ import {
   hotSignTexture,
   magazineTexture,
   matTexture,
+  milkCan,
   dropletTexture,
   posterTexture,
   steamTexture,
@@ -95,7 +96,7 @@ function cigaretteTexture() {
         ctx.fillStyle = shadeHex(colors[(r * 7 + c * 3) % colors.length], -0.3);
         ctx.font = '700 12px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('HOSHI', x + 34, y + 27);
+        ctx.fillText('LEAF', x + 34, y + 27);
         ctx.fillStyle = 'rgba(255,255,255,0.35)';
         ctx.fillRect(x + 5, y + 42, 58, 4);
         ctx.fillRect(x + 5, y + 54, 40, 4);
@@ -180,36 +181,23 @@ function doorStickerTexture() {
     ctx.beginPath();
     ctx.arc(w / 2, h / 2, 200, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#1c7e77';
+    ctx.strokeStyle = '#0068b7';
     ctx.lineWidth = 14;
     ctx.beginPath();
     ctx.arc(w / 2, h / 2, 188, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.fillStyle = '#1c7e77';
-    drawStar(ctx, w / 2, 210, 82, 24);
-    ctx.fill();
-    ctx.fillStyle = '#173a4a';
+    milkCan(ctx, w / 2, 214, 150, '#ffffff', '#3d94cf');
+    ctx.fillStyle = '#004f8c';
     ctx.textAlign = 'center';
     ctx.font = `900 66px ${JP_FONT}`;
-    ctx.fillText('HOSHI', w / 2, 350);
-    ctx.fillText('MART', w / 2, 418);
-    ctx.fillStyle = '#1c7e77';
+    ctx.fillText('LAWSON', w / 2, 350);
+    ctx.fillStyle = '#0068b7';
+    ctx.font = `600 34px ${JP_FONT}`;
+    ctx.fillText('ローソン', w / 2, 412);
+    ctx.fillStyle = '#004f8c';
     ctx.font = `600 26px ${JP_FONT}`;
     ctx.fillText('星町一丁目店', w / 2, 462);
   });
-}
-
-function drawStar(ctx, cx, cy, outer, inner) {
-  ctx.beginPath();
-  for (let i = 0; i < 8; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI) / 4;
-    const r = i % 2 === 0 ? outer : inner;
-    const x = cx + Math.cos(a) * r;
-    const y = cy + Math.sin(a) * r;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
 }
 
 export function buildStore(scene, tl, ctx) {
@@ -221,7 +209,7 @@ export function buildStore(scene, tl, ctx) {
 
   const extWall = toon(0xd6c9b2);
   const extDark = toon(0x28313c);
-  const headerMat = toon(0x1a4e51);
+  const headerMat = toon(0x0b5d9e);
   const ceilingMat = toon(0xe1d8c5);
   const innerWall = toon(0xe9dfcb);
   const frameMat = toon(0xaab4c1);
@@ -231,7 +219,7 @@ export function buildStore(scene, tl, ctx) {
   const shelfEdge = toon(0xbfae91);
   const counterMat = toon(0xf2ebdc);
   const counterTopMat = toon(0xd7c7a7);
-  const accentTeal = toon(0x238579);
+  const accentBlue = toon(0x1f74b8);
   const accentCoral = toon(0xf07a6a);
   const stainSteel = toon(0x9ba4ad);
 
@@ -825,7 +813,7 @@ export function buildStore(scene, tl, ctx) {
   counterGroup.add(box(counterW, 0.92, 0.7, counterMat, cx0, 0.6, cz));
   counterGroup.add(box(counterW + 0.12, 0.08, 0.82, counterTopMat, cx0, 1.1, cz));
   // front accent band + star motif
-  counterGroup.add(box(counterW - 0.1, 0.09, 0.02, accentTeal, cx0, 0.82, cz + 0.36));
+  counterGroup.add(box(counterW - 0.1, 0.09, 0.02, accentBlue, cx0, 0.82, cz + 0.36));
   const countStar = plane(0.5, 0.5, new THREE.MeshBasicMaterial({
     map: doorStickerTexture(), transparent: true, depthWrite: false,
   }), cx0, 0.52, cz + 0.365);
@@ -1000,7 +988,7 @@ export function buildStore(scene, tl, ctx) {
   atm.add(box(0.9, 1.9, 0.52, toon(0x1f4f5c), 0, 0.95, 0));
   atm.add(box(0.92, 0.34, 0.54, toon(0x12363f), 0, 1.93, 0));
   atm.add(plane(0.78, 0.2, new THREE.MeshBasicMaterial({
-    map: smallLabelTexture('ATM', '24 HOURS ・ 手数料無料', '#f7edd8', '#1c7e77'),
+    map: smallLabelTexture('ATM', '24 HOURS ・ 手数料無料', '#f7edd8', '#0068b7'),
   }), 0, 1.95, 0.275));
   atm.add(box(0.76, 0.55, 0.06, toon(0x0d222a), 0, 1.42, 0.27));
   atm.add(plane(0.62, 0.34, basic(0x72d6f0), 0, 1.45, 0.305));
@@ -1242,13 +1230,13 @@ export function buildStore(scene, tl, ctx) {
     map: canvasTexture(512, 150, (c, w, h) => {
       c.fillStyle = '#f7eeda';
       c.fillRect(0, 0, w, h);
-      c.fillStyle = '#1d7e73';
+      c.fillStyle = '#0068b7';
       c.fillRect(0, 0, 12, h);
-      c.fillStyle = '#173a4a';
+      c.fillStyle = '#004f8c';
       c.textAlign = 'center';
       c.font = `800 62px ${JP_FONT}`;
-      c.fillText('HOSHI MART', w / 2 + 6, 92);
-      c.fillStyle = '#1d7e73';
+      c.fillText('LAWSON', w / 2 + 6, 92);
+      c.fillStyle = '#0068b7';
       c.font = `500 22px ${JP_FONT}`;
       c.fillText('STAFF ENTRANCE', w / 2 + 6, 126);
     }),
@@ -1349,7 +1337,7 @@ export function buildStore(scene, tl, ctx) {
   sweetsGlassFront.renderOrder = 3;
   sweets.add(sweetsGlassFront);
   sweets.add(box(0.9, 0.04, 0.03, basic(0xffe0b0), 0, 1.18, 0.27));
-  sweets.add(box(0.94, 0.05, 0.04, accentTeal, 0, 0.74, 0.292));
+  sweets.add(box(0.94, 0.05, 0.04, accentBlue, 0, 0.74, 0.292));
   const sweetGlow = glowSprite(0xffe4b4, 1.2, 0.2);
   sweetGlow.position.set(0, 1.0, 0.1);
   sweets.add(sweetGlow);
