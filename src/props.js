@@ -494,10 +494,10 @@ export function buildProps(scene, tl, ctx) {
     glow.scale.set(2.2, 3.0, 1);
     glow.position.set(0.62, 1.15, 0);
     g.add(glow);
-    // up to six cans accumulate, then a bunny plush on the seventh tap
+    // up to seven cans accumulate, then a bunny plush on the eighth tap
     const canPalette = variant === 0
-      ? [0x3f7fc0, 0xd9b94e, 0xd9544c, 0x4b9660, 0xf1ede2, 0x8a5ea8]
-      : [0xb54a39, 0x6b3d2a, 0xd5b48a, 0x8a5a3c, 0xe9dfc8, 0x3f5c48];
+      ? [0x3f7fc0, 0xd9b94e, 0xd9544c, 0x4b9660, 0xf1ede2, 0x8a5ea8, 0xe07f3f]
+      : [0xb54a39, 0x6b3d2a, 0xd5b48a, 0x8a5a3c, 0xe9dfc8, 0x3f5c48, 0xc46a4a];
     const landing = [
       { x: 0.58, z: -0.30, y: 0.065, rz: 0, ry: 0.2 },
       { x: 0.58, z: 0.00, y: 0.065, rz: 0, ry: -0.15 },
@@ -505,9 +505,10 @@ export function buildProps(scene, tl, ctx) {
       { x: 0.78, z: -0.24, y: 0.061, rz: 1.45, ry: 0.1 },
       { x: 0.78, z: 0.24, y: 0.061, rz: -1.5, ry: -0.1 },
       { x: 0.78, z: 0.00, y: 0.061, rz: 1.5, ry: 0.4 },
+      { x: 0.68, z: -0.14, y: 0.063, rz: -1.5, ry: 0.25 },
     ];
     const cans = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
       const mesh = makeVendCan(canPalette[i]);
       mesh.name = `vendCan-${variant}-${i}`;
       mesh.visible = false;
@@ -540,7 +541,7 @@ export function buildProps(scene, tl, ctx) {
     vendHit.name = 'hitVending-' + variant;
     g.add(vendHit);
     ctx.addInteraction(vendHit, () => {
-      if (vendState.next < 6) {
+      if (vendState.next < 7) {
         const item = vendState.cans[vendState.next];
         vendState.next++;
         item.falling = true;
